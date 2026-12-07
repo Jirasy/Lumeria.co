@@ -46,17 +46,20 @@ class FoodtechUiTest extends TestCase
             ->assertSee('ft-badge ft-badge-hot', false)
             ->assertSee('Promo');
     }
-
-
-    public function test_corner_badge_is_localised(): void
+            public function test_corner_badge_is_localised(): void
     {
         Product::where('slug', 'bola-kopi')->update(['badge' => 'discount']);
 
+        $this->disableCookieEncryption()
+            ->get('/products')
+            ->assertSee('Diskon');
 
-        $this->get('/products')->assertSee('Diskon');
-        $this->withCookie('locale', 'en')->get('/products')->assertSee('Discount')->assertSee('View Details');
+        $this->disableCookieEncryption()
+            ->withCookie('locale', 'en')
+            ->get('/products')
+            ->assertSee('Discount')
+            ->assertSee('View Details');
     }
-
 
     public function test_unknown_badge_key_is_ignored(): void
     {

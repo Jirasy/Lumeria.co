@@ -43,7 +43,9 @@ class FoodtechUiTest extends TestCase
     {
         Product::where('slug', 'bola-kopi')->update(['badge' => 'discount']);
 
-        $this->get('/products')->assertSee('Diskon');
+        $this->disableCookieEncryption()
+            ->get('/products')
+            ->assertSee('Diskon');
 
         $this->disableCookieEncryption()
             ->withCookie('locale', 'en')

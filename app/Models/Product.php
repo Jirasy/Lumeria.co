@@ -37,6 +37,11 @@ class Product extends Model
         'is_active'    => 'boolean',
     ];
 
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
     public function getDisplayNameAttribute(): string
     {
         if (app()->getLocale() === 'en' && filled($this->name_en)) {
@@ -53,27 +58,18 @@ class Product extends Model
             : (string) $this->description_id;
     }
 
-    // Label badge pojok kartu, atau null bila kosong / kunci tidak dikenal.
     public function getBadgeLabelAttribute(): ?string
     {
-        $badge = (string) ($this->badge ?? '');
-
-        if (! in_array($badge, self::BADGES, true)) {
-            return null;
-        }
-
-        return (string) __('foodtech.badges.' . $badge);
+        return in_array($this->badge, self::BADGES, true)
+            ? __('foodtech.badges.' . $this->badge)
+            : null;
     }
 
     public function getBadgeToneAttribute(): string
     {
-        return match ($this->badge) {
-            'promo'       => 'hot',
-            'discount'    => 'discount',
-            'best_seller' => 'bestseller',
-            'new'         => 'new',
-            default        => 'hot',
-        };
+        return in_array($this->badge, ['promo', 'discount'], true)
+            ? 'hot'
+            : 'soft';
     }
 
     public function getFormattedPriceAttribute(): string
@@ -81,12 +77,6 @@ class Product extends Model
         return 'Rp ' . number_format($this->price, 0, ',', '.');
     }
 
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
-    }
-
-    /** Slug unik dari nama: "Bola Matcha" menjadi bola-matcha, lalu bola-matcha-2 bila sudah dipakai. */
     public static function uniqueSlugFor(string $name): string
     {
         $base = Str::limit(Str::slug($name), 100, '') ?: 'produk';
@@ -99,7 +89,6 @@ class Product extends Model
         return $slug;
     }
 
-    /** Hapus berkas foto hanya bila itu unggahan admin (di dalam images/products); foto statis lain tidak disentuh. */
     public function deleteImageFile(): void
     {
         if ($this->image && str_starts_with($this->image, self::IMAGE_DIR . '/')) {

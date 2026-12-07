@@ -65,7 +65,7 @@ class ProductSeeder extends Seeder
                 'category'       => 'lumer_lainnya',
                 'name'           => 'Kue Balok Lumer',
                 'slug'           => 'kue-balok-lumer',
-                'image'          => 'images/products/kue-balok-lumer.jpg',
+                'image'          => 'images/products/kue-balok.jpg',
                 'price'          => 10000,
                 'is_signature'   => false,
                 'description_id' => 'Kue balok hangat dengan bagian dalam yang manis dan lumer. Renyah di luar dan lembut di dalam, jajanan tradisional dengan sentuhan lumer khas Lumeria.co.',

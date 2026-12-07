@@ -1,15 +1,15 @@
-
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\QuizController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\QuizController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -54,6 +54,7 @@ Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::resource('products', AdminProductController::class);
         Route::resource('users', AdminUserController::class);
     });
 
@@ -62,8 +63,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/our-team', [PageController::class, 'team'])->name('team');
     Route::get('/islamic-values', [PageController::class, 'islamic'])->name('islamic');
     Route::get('/economic-discussion', [PageController::class, 'economic'])->name('economic');
+
     Route::get('/sejarah-indonesia/william-tanuwijaya', [PageController::class, 'williamTanuwijaya'])
-    ->name('sejarah.william');
+        ->name('sejarah.william');
 
     // Kuis PAIBP.
     Route::get('/paibp-quiz', [QuizController::class, 'index'])->name('quiz.index');
@@ -72,4 +74,5 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/paibp-quiz/history', [QuizController::class, 'history'])->name('quiz.history');
     Route::get('/paibp-quiz/history/{attempt}', [QuizController::class, 'show'])->name('quiz.show');
 });
+
 require __DIR__.'/auth.php';
